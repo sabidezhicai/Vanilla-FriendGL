@@ -1,6 +1,7 @@
 #include <iostream>
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
+#include "wrapper/checkError.h"
 
 int width = 800;
 int height = 600;
@@ -30,15 +31,15 @@ int main()
         return -1;
     }
 
-    glViewport(0, 0, width, height);
+    GL_CALL(glViewport(0, 0, width, height));
     glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
 
     while(!glfwWindowShouldClose(window))
     {
         processInput(window);
 
-        glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
-        glClear(GL_COLOR_BUFFER_BIT);
+        GL_CALL(glClearColor(0.2f, 0.3f, 0.3f, 1.0f));
+        GL_CALL(glClear(-1));
 
         glfwSwapBuffers(window);
         glfwPollEvents();
