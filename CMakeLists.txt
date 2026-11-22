@@ -8,17 +8,18 @@ set(CMAKE_CXX_STANDARD_REQUIRED True)
 
 add_definitions(-DDEBUG)
 
-add_library(glad glad.c)
+add_library(glad STATIC glad.c)
 target_include_directories(glad PUBLIC ${PROJECT_SOURCE_DIR}/thirdParty/include)
 
 add_library(glfw3 STATIC IMPORTED)
 set_target_properties(glfw3 PROPERTIES
                     IMPORTED_LOCATION "${CMAKE_CURRENT_SOURCE_DIR}/thirdParty/libs/libglfw3.a"
                     INTERFACE_INCLUDE_DIRECTORIES "${CMAKE_CURRENT_SOURCE_DIR}/thirdParty/include"
+                    INTERFACE_LINK_LIBRARIES "opengl32"
 )
 
 add_subdirectory(wrapper)
 
 add_executable(${EXE_NAME} main.cpp)
 
-target_link_libraries(${EXE_NAME} PUBLIC glfw3 glad opengl32 wrapper)
+target_link_libraries(${EXE_NAME} PRIVATE glfw3 glad wrapper)

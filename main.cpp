@@ -39,7 +39,7 @@ int main()
         processInput(window);
 
         GL_CALL(glClearColor(0.2f, 0.3f, 0.3f, 1.0f));
-        GL_CALL(glClear(-1));
+        GL_CALL(glClear(GL_COLOR_BUFFER_BIT));
 
         glfwSwapBuffers(window);
         glfwPollEvents();

@@ -1,7 +1,5 @@
-file(GLOB_RECURSE wrapper ${CMAKE_CURRENT_SOURCE_DIR} *.cpp)
-
-add_library(wrapper ${wrapper})
+add_library(wrapper STATIC checkError.cpp)
 
 target_link_libraries(wrapper PUBLIC glad)
 
-target_include_directories(wrapper INTERFACE ${CMAKE_CURRENT_SOURCE_DIR})
+target_include_directories(wrapper PUBLIC ${PROJECT_SOURCE_DIR})
