@@ -1,0 +1,1 @@
+add_library(Application STATIC Application.cpp)
