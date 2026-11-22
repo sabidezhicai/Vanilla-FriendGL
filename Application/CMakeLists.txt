@@ -1,1 +1,3 @@
 add_library(Application STATIC Application.cpp)
+
+target_link_libraries(Application PUBLIC glfw3 glad wrapper)

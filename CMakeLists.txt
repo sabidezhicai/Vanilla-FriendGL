@@ -13,8 +13,8 @@ target_include_directories(glad PUBLIC ${PROJECT_SOURCE_DIR}/thirdParty/include)
 
 add_library(glfw3 STATIC IMPORTED)
 set_target_properties(glfw3 PROPERTIES
-                    IMPORTED_LOCATION "${CMAKE_CURRENT_SOURCE_DIR}/thirdParty/libs/libglfw3.a"
-                    INTERFACE_INCLUDE_DIRECTORIES "${CMAKE_CURRENT_SOURCE_DIR}/thirdParty/include"
+                    IMPORTED_LOCATION "${PROJECT_SOURCE_DIR}/thirdParty/libs/libglfw3.a"
+                    INTERFACE_INCLUDE_DIRECTORIES "${PROJECT_SOURCE_DIR}/thirdParty/include"
                     INTERFACE_LINK_LIBRARIES "opengl32"
 )
 

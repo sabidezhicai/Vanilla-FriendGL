@@ -1,50 +1,21 @@
-#include <iostream>
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 #include "wrapper/checkError.h"
-
-int width = 800;
-int height = 600;
+#include "Application/Application.h"
 
 void framebuffer_size_callback(GLFWwindow *window, int width, int height);
 void processInput(GLFWwindow *window);
 
 int main()
-{
-    glfwInit();
-    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
-    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
-    glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
-
-    GLFWwindow *window = glfwCreateWindow(width, height, "OpenGL", NULL, NULL);
-    if(window == nullptr)
-    {
-        std::cout << "Failed to create GLFW window" << std::endl;
-        glfwTerminate();
+{   
+    if(!App->init(800,600))
         return -1;
-    }
-    glfwMakeContextCurrent(window);
-
-    if(!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress))
+    while(App->update())
     {
-        std::cout << "Failed to initialize GLAD" << std::endl;
-        return -1;
-    }
-
-    GL_CALL(glViewport(0, 0, width, height));
-    glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
-
-    while(!glfwWindowShouldClose(window))
-    {
-        processInput(window);
-
         GL_CALL(glClearColor(0.2f, 0.3f, 0.3f, 1.0f));
         GL_CALL(glClear(GL_COLOR_BUFFER_BIT));
-
-        glfwSwapBuffers(window);
-        glfwPollEvents();
     }
-    glfwTerminate();
+    App->destroy();
     return 0;
 }
 
