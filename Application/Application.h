@@ -4,6 +4,8 @@
 
 #define App Application::getInstance()
 
+typedef void(*framebufferSizePtr)(int width, int height);
+
 class Application
 {
 public:
@@ -14,6 +16,11 @@ public:
     bool update();
     void destroy();
 
+    void setFramebufferSizeCallback(framebufferSizePtr ptr);
+
+private:
+    static void _framebufferSizeCallback(GLFWwindow *window, int width, int height);
+
 private:
     Application();
     static Application *mInstance;
@@ -21,4 +28,6 @@ private:
     unsigned short mWidth{0};
     unsigned short mHeight{0};
     GLFWwindow *mWindow{nullptr};
+
+    framebufferSizePtr mFramebufferSizeCallback{nullptr};
 };

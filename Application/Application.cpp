@@ -42,6 +42,10 @@ bool Application::init(const unsigned short &width, const unsigned short &height
 
     GL_CALL(glViewport(0, 0, mWidth, mHeight));
 
+    glfwSetWindowUserPointer(mWindow,this);
+
+    glfwSetFramebufferSizeCallback(mWindow, _framebufferSizeCallback);
+
     return true;
 }
 
@@ -55,4 +59,16 @@ bool Application::update()
 void Application::destroy()
 {
     glfwTerminate();
+}
+
+void Application::setFramebufferSizeCallback(framebufferSizePtr ptr)
+{
+    mFramebufferSizeCallback = ptr;
+}
+
+void Application::_framebufferSizeCallback(GLFWwindow *window, int width, int height)
+{
+    Application *self = (Application *)glfwGetWindowUserPointer(window);
+    if(self->mFramebufferSizeCallback != nullptr)
+        self->mFramebufferSizeCallback(width, height);
 }
