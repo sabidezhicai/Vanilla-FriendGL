@@ -14,6 +14,8 @@ Application *Application::getInstance()
     return mInstance;
 }
 
+GLFWwindow *Application::getWindow() { return mWindow; }
+
 bool Application::init(const unsigned short &width, const unsigned short &height)
 {
     mWidth = width;
@@ -45,6 +47,7 @@ bool Application::init(const unsigned short &width, const unsigned short &height
     glfwSetWindowUserPointer(mWindow,this);
 
     glfwSetFramebufferSizeCallback(mWindow, _framebufferSizeCallback);
+    glfwSetKeyCallback(mWindow, _keyCallback);
 
     return true;
 }
@@ -66,9 +69,21 @@ void Application::setFramebufferSizeCallback(framebufferSizePtr ptr)
     mFramebufferSizeCallback = ptr;
 }
 
+void Application::setKeyCallback(keyPtr ptr)
+{
+    mKeyCallback = ptr;
+}
+
 void Application::_framebufferSizeCallback(GLFWwindow *window, int width, int height)
 {
     Application *self = (Application *)glfwGetWindowUserPointer(window);
     if(self->mFramebufferSizeCallback != nullptr)
         self->mFramebufferSizeCallback(width, height);
+}
+
+void Application::_keyCallback(GLFWwindow* window, int key, int scancode, int action, int mods)
+{
+    Application *self = (Application *)glfwGetWindowUserPointer(window);
+    if(self->mKeyCallback != nullptr)
+        self->mKeyCallback(key,action,mods);
 }
