@@ -1,7 +1,7 @@
 #include <iostream>
 #include <glad/glad.h>
 #include "wrapper/checkError.h"
-#include "Application.h"
+#include "Application/Application.h"
 
 Application *Application::mInstance{nullptr};
 Application::Application(){}
