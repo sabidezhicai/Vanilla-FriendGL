@@ -20,7 +20,8 @@ set_target_properties(glfw3 PROPERTIES
 
 add_subdirectory(wrapper)
 add_subdirectory(Application)
+add_subdirectory(Shader)
 
 add_executable(${EXE_NAME} main.cpp)
 
-target_link_libraries(${EXE_NAME} PRIVATE glfw3 glad wrapper Application)
+target_link_libraries(${EXE_NAME} PRIVATE glfw3 glad wrapper Application Shader)
