@@ -26,7 +26,7 @@ bool Application::init(const unsigned short &width, const unsigned short &height
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
-    mWindow = glfwCreateWindow(mWidth, mHeight, "OpenGL", NULL, NULL);
+    mWindow = glfwCreateWindow(mWidth, mHeight, "Vanilla FriendGL", NULL, NULL);
     if(mWindow == nullptr)
     {
         std::cout << "Failed to create GLFW window" << std::endl;

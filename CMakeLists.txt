@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.26)
 
-project(OpenGL VERSION 0.0)
-set(EXE_NAME GLexe)
+project(Vanilla-FriendGL VERSION 0.0)
+set(EXE_NAME Vanilla-FriendGL)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
