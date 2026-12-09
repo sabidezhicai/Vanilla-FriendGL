@@ -89,3 +89,12 @@ unsigned int Shader::getShaderProgramID()
 {
     return shaderProgramID;
 }
+
+void Shader::setInt(const std::string &name, int value) const
+{
+    GL_CALL(glUniform1i(glGetUniformLocation(shaderProgramID, name.c_str()), value));
+}
+void Shader::setFloat(const std::string &name, float value) const
+{
+    GL_CALL(glUniform1f(glGetUniformLocation(shaderProgramID, name.c_str()), value));
+}
