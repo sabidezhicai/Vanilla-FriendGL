@@ -1,2 +1,3 @@
 #pragma once
 #cmakedefine SHADER_PATH "@SHADER_PATH@" 
+#cmakedefine TEXTURE_PATH "@TEXTURE_PATH@"
