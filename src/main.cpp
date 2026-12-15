@@ -17,8 +17,6 @@ int main()
     App->setFramebufferSizeCallback(onReSize);
     App->setKeyCallback(onKey);
 
-    Shader vfShaderpg(SHADER_PATH"/vertex.glsl", SHADER_PATH"/fragment.glsl");
-
     #pragma region vertexConfig
         float vertices[] = {
         //     ---- 位置 ----       ---- 颜色 ----     - 纹理坐标 -
@@ -59,23 +57,28 @@ int main()
         glBindVertexArray(0);
 #pragma endregion
 
-    Texture2D tex1(TEXTURE_PATH"/container.jpg",0);
-    Texture2D tex2(TEXTURE_PATH"/awesomeface.png",1);
-
-    vfShaderpg.useShader();
-    vfShaderpg.setInt("texture1", 0);
-    vfShaderpg.setInt("texture2", 1);
-
-    while(App->update())
     {
-        GL_CALL(glClearColor(0.2f, 0.3f, 0.3f, 1.0f));
-        GL_CALL(glClear(GL_COLOR_BUFFER_BIT));
+        Shader vfShaderpg(SHADER_PATH"/shader.vsh", SHADER_PATH"/shader.fsh");
+
+        Texture2D tex1(TEXTURE_PATH"/container.jpg",0);
+        Texture2D tex2(TEXTURE_PATH"/awesomeface.png",1);
 
         vfShaderpg.useShader();
-        GL_CALL(glBindVertexArray(VAO));
-        GL_CALL(glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0));
-        GL_CALL(glBindVertexArray(0));
+        vfShaderpg.setInt("texture1", 0);
+        vfShaderpg.setInt("texture2", 1);
+
+        while(App->update())
+        {
+            GL_CALL(glClearColor(0.2f, 0.3f, 0.3f, 1.0f));
+            GL_CALL(glClear(GL_COLOR_BUFFER_BIT));
+
+            vfShaderpg.useShader();
+            GL_CALL(glBindVertexArray(VAO));
+            GL_CALL(glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0));
+            GL_CALL(glBindVertexArray(0));
+        }
     }
+
     App->destroy();
     return 0;
 }

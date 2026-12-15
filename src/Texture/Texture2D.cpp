@@ -14,18 +14,11 @@ GLuint Texture2D::sTextureID{0};
 Texture2D::Texture2D(const char *texturePath, unsigned int texUnit)
 {
     GL_CALL(glGenTextures(1, &mTextureID));
-    sTextureID = mTextureID;
-    if(texUnit < 16)
-    {
-        sTexActive = mTexUnit;
-    }
-    else
-    {
-        std::cout << "ERROR::TEXTURE::Exceeded_texture_unit_limit" << std::endl;
-    }
 
     GL_CALL(glActiveTexture(GL_TEXTURE0 + texUnit));
     GL_CALL(glBindTexture(GL_TEXTURE_2D, mTextureID));
+    sTextureID = mTextureID;
+    sTexActive = texUnit;
 
     GL_CALL(glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, sTexWrap_S));
     GL_CALL(glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, sTexWrap_T));
@@ -46,6 +39,11 @@ Texture2D::Texture2D(const char *texturePath, unsigned int texUnit)
             GL_CALL(glTexImage2D(GL_TEXTURE_2D, 0 ,GL_RGBA, mWidth, mHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE, data));
         }
         GL_CALL(glGenerateMipmap(GL_TEXTURE_2D));
+    }
+    else
+    {
+        std::cout << "ERROR::TEXTURE:Empty texture upload!!" << std::endl;
+        std::cout << texturePath << std::endl;
     }
     stbi_image_free(data);
 }
