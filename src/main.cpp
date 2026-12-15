@@ -3,8 +3,7 @@
 #include "wrapper/checkError.h"
 #include "Application/Application.h"
 #include "Shader/Shader.h"
-#include "stb_image/stb_image.h"
-#include <iostream>
+#include "Texture/Texture2D.h"
 #include "config.h"
 
 void onReSize(int width, int height) { GL_CALL(glViewport(0, 0, width, height)); }
@@ -59,6 +58,13 @@ int main()
 
         glBindVertexArray(0);
 #pragma endregion
+
+    Texture2D tex1(TEXTURE_PATH"/container.jpg",0);
+    Texture2D tex2(TEXTURE_PATH"/awesomeface.png",1);
+
+    vfShaderpg.useShader();
+    vfShaderpg.setInt("texture1", 0);
+    vfShaderpg.setInt("texture2", 1);
 
     while(App->update())
     {

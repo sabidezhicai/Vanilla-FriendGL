@@ -1,0 +1,27 @@
+#pragma once
+
+#include <glad/glad.h>
+
+class Texture2D
+{
+public:
+    Texture2D(const char* texturePath,unsigned int texUnit);
+    ~Texture2D();
+
+private:
+    GLuint mTextureID;
+    unsigned int mTexUnit{0};
+    int mWidth{0};
+    int mHeight{0};
+
+    void texBind();
+
+private:
+    static GLenum sTexWrap_S;
+    static GLenum sTexWrap_T;
+    static GLenum sTexMinFilter;
+    static GLenum sTexMagFilter;
+
+    static GLenum sTexActive;
+    static GLuint sTextureID;
+};
