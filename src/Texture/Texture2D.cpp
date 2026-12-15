@@ -18,12 +18,19 @@ Texture2D::Texture2D(const char *texturePath, unsigned int texUnit)
     GL_CALL(glActiveTexture(GL_TEXTURE0 + texUnit));
     GL_CALL(glBindTexture(GL_TEXTURE_2D, mTextureID));
     sTextureID = mTextureID;
+    mTexUnit = texUnit;
     sTexActive = texUnit;
 
     GL_CALL(glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, sTexWrap_S));
     GL_CALL(glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, sTexWrap_T));
     GL_CALL(glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, sTexMinFilter));
     GL_CALL(glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, sTexMagFilter));
+
+    if(sTexWrap_S == GL_CLAMP_TO_BORDER || sTexWrap_T == GL_CLAMP_TO_BORDER)
+    {
+        float borderColor[] = { 1.0f, 1.0f, 0.0f, 1.0f };
+        GL_CALL(glTexParameterfv(GL_TEXTURE_2D, GL_TEXTURE_BORDER_COLOR, borderColor));
+    }
 
     int nrChannels;
     stbi_set_flip_vertically_on_load(true);
@@ -53,16 +60,34 @@ Texture2D::~Texture2D()
     GL_CALL(glDeleteTextures(1,&mTextureID));
 }
 
+void Texture2D::setTexAttrib(GLenum texWrapS, GLenum texWrapT, GLenum texMinFilter, GLenum texMagFilter)
+{
+    texBind();
+
+    GL_CALL(glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, texWrapS));
+    GL_CALL(glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, texWrapT));
+    GL_CALL(glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, texMinFilter));
+    GL_CALL(glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, texMagFilter));
+
+    sTexWrap_S = texWrapS;
+    sTexWrap_T = texWrapT;
+    sTexMinFilter = texMinFilter;
+    sTexMagFilter = texMagFilter;
+
+    if(texWrapS == GL_CLAMP_TO_BORDER || texWrapT == GL_CLAMP_TO_BORDER)
+    {
+        float borderColor[] = { 1.0f, 1.0f, 0.0f, 1.0f };
+        GL_CALL(glTexParameterfv(GL_TEXTURE_2D, GL_TEXTURE_BORDER_COLOR, borderColor));
+    }
+}
+
 void Texture2D::texBind()
 {
-    if(sTexActive != mTexUnit)
+    if(sTexActive != mTexUnit || sTextureID != mTextureID)
     {
         GL_CALL(glActiveTexture(GL_TEXTURE0 + mTexUnit));
-        sTexActive = mTexUnit;
-    }
-    if(sTextureID != mTextureID)
-    {
         GL_CALL(glBindTexture(GL_TEXTURE_2D, mTextureID));
+        sTexActive = mTexUnit;
         sTextureID = mTextureID;
     }
 }

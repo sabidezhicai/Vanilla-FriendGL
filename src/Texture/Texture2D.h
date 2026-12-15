@@ -8,6 +8,8 @@ public:
     Texture2D(const char* texturePath,unsigned int texUnit);
     ~Texture2D();
 
+    void setTexAttrib(GLenum texWrapS,GLenum texWrapT,GLenum texMinFilter,GLenum texMagFilter);
+
 private:
     GLuint mTextureID;
     unsigned int mTexUnit{0};

@@ -61,7 +61,9 @@ int main()
         Shader vfShaderpg(SHADER_PATH"/shader.vsh", SHADER_PATH"/shader.fsh");
 
         Texture2D tex1(TEXTURE_PATH"/container.jpg",0);
+        tex1.setTexAttrib(GL_CLAMP_TO_EDGE, GL_CLAMP_TO_EDGE, GL_LINEAR, GL_LINEAR);
         Texture2D tex2(TEXTURE_PATH"/awesomeface.png",1);
+        tex2.setTexAttrib(GL_MIRRORED_REPEAT, GL_MIRRORED_REPEAT, GL_LINEAR, GL_LINEAR);
 
         vfShaderpg.useShader();
         vfShaderpg.setInt("texture1", 0);
@@ -78,7 +80,6 @@ int main()
             GL_CALL(glBindVertexArray(0));
         }
     }
-
     App->destroy();
     return 0;
 }
