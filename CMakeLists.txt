@@ -15,6 +15,6 @@ configure_file(config.h.in config.h)
 add_subdirectory(src)
 add_subdirectory(thirdParty)
 
-target_include_directories(${EXE_NAME} PUBLIC "./build")
+target_include_directories(${EXE_NAME} PUBLIC "${PROJECT_BINARY_DIR}")
 
 target_link_libraries(${EXE_NAME} PRIVATE glfw3 glad wrapper Application Shader Texture stb_image imgui)
