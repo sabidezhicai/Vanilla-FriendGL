@@ -1,9 +1,14 @@
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
-#include "wrapper/checkError.h"
+
+#include <iostream>
+
 #include "Application/Application.h"
+#include "Application/ImGuiLayer.h"
 #include "Shader/Shader.h"
 #include "Texture/Texture2D.h"
+#include "wrapper/checkError.h"
+
 #include "config.h"
 
 void onReSize(int width, int height) { GL_CALL(glViewport(0, 0, width, height)); }
@@ -16,6 +21,9 @@ int main()
 
     App->setFramebufferSizeCallback(onReSize);
     App->setKeyCallback(onKey);
+
+    if(!ImGuiLayer->OnAttach(App->getWindow()))
+        std::cout << "GUI initialization failed" << std::endl;
 
     #pragma region vertexConfig
         float vertices[] = {
@@ -69,17 +77,35 @@ int main()
         vfShaderpg.setInt("texture1", 0);
         vfShaderpg.setInt("texture2", 1);
 
+        float mixLevel = 0.0f;
+
         while(App->update())
         {
             GL_CALL(glClearColor(0.2f, 0.3f, 0.3f, 1.0f));
             GL_CALL(glClear(GL_COLOR_BUFFER_BIT));
 
+            if(ImGuiLayer->isReady())
+            {
+                ImGuiLayer->beginFrame();
+
+                ImGui::Begin("GUI");
+                ImGui::SliderFloat("float", &mixLevel, 0.0f, 1.0f);
+                ImGui::End();
+            }
+
             vfShaderpg.useShader();
+
+            vfShaderpg.setFloat("mixLevel", mixLevel);
+
             GL_CALL(glBindVertexArray(VAO));
             GL_CALL(glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0));
             GL_CALL(glBindVertexArray(0));
+
+            if(ImGuiLayer->isReady())
+                ImGuiLayer->endFrame();
         }
     }
+    ImGuiLayer->OnDetach();
     App->destroy();
     return 0;
 }
