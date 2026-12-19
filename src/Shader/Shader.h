@@ -7,6 +7,10 @@ class Shader
 public:
     Shader(const char *vertexPath, const char *fragmentPath);
     ~Shader();
+
+    Shader(const Shader& other) = delete;
+    Shader& operator=(const Shader& other) = delete;
+
     void useShader();
     unsigned int getShaderProgramID();
 

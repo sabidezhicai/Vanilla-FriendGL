@@ -8,6 +8,9 @@ public:
     Texture2D(const char* texturePath,unsigned int texUnit);
     ~Texture2D();
 
+    Texture2D(const Texture2D& other) = delete;
+    Texture2D& operator=(const Texture2D& other) = delete;
+
     void setTexAttrib(GLenum texWrapS,GLenum texWrapT,GLenum texMinFilter,GLenum texMagFilter);
 
 private:
